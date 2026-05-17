@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jiyoo Kim | Global Marketing Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,900;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+KR:wght@500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter','Noto Serif KR',-apple-system,sans-serif;background:var(--cream);color:var(--text1);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{text-decoration:none;color:inherit}
+
+:root{
+  /* === Editorial Luxe Palette === */
+  --cream:#EDE5D6;
+  --cream-warm:#E2D6BE;
+  --cream-soft:#F4ECDE;
+  --forest:#1F2A26;
+  --forest-mid:#2A3530;
+  --forest-deep:#162019;
+  --lilac:#C9CFEF;
+  --lilac-deep:#A8B0DC;
+  --blush:#E8C8D0;
+  --blush-soft:#F2DDE2;
+  --rose:#B8475A;
+  --gold:#C9A86A;
+
+  /* Functional */
+  --bg:#EDE5D6;--bg2:#E5DAC6;--bg3:#F4ECDE;
+  --card:rgba(255,253,248,0.5);
+  --border:rgba(31,42,38,0.10);
+  --border-strong:rgba(31,42,38,0.22);
+  --border-inv:rgba(237,229,214,0.18);
+
+  /* Text */
+  --text1:#1F2A26;--text2:#574F47;--text3:#8A8278;
+  --text-inv1:#EDE5D6;--text-inv2:rgba(237,229,214,0.74);--text-inv3:rgba(237,229,214,0.48);
+
+  /* Accent compat */
+  --teal:#1F2A26;--teal-dim:rgba(31,42,38,0.08);
+
+  --r:14px;--t:0.3s cubic-bezier(0.4,0,0.2,1);
+  --serif:'Playfair Display','Noto Serif KR',Georgia,serif;
+  --mono:'IBM Plex Mono','SF Mono',ui-monospace,monospace
+}
+
+/* Display title — solid forest with subtle depth */
+.chrome{color:var(--forest);letter-spacing:-2px;background:none;-webkit-text-fill-color:currentColor}
+
+.glass{background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:var(--r)}
+
+/* === Card variants === */
+.dark-card{background:var(--forest);border-color:var(--border-inv);color:var(--text-inv1)}
+.dark-card .tc-co,.dark-card .pc-title{color:var(--cream-soft)}
+.dark-card .tc-desc,.dark-card .pc-desc,.dark-card .pc-res-item{color:var(--text-inv2)}
+.dark-card .tc-period,.dark-card .pc-co{color:var(--text-inv3)}
+.dark-card .tc-role{color:var(--lilac)}
+.dark-card .chip{background:rgba(201,207,239,0.13);border-color:rgba(201,207,239,0.22);color:var(--lilac)}
+.dark-card .tag{background:rgba(237,229,214,0.07);border-color:rgba(237,229,214,0.16);color:var(--text-inv2)}
+.dark-card .pc-res-item::before{color:var(--blush)}
+.dark-card .b-now{background:var(--blush);color:var(--forest);border-color:var(--blush)}
+
+.lilac-card{background:var(--lilac);border-color:var(--lilac-deep)}
+.lilac-card .pc-co{color:var(--forest);opacity:.55}
+.lilac-card .pc-res-item::before{color:var(--rose)}
+.lilac-card .tag{background:rgba(31,42,38,0.08);border-color:rgba(31,42,38,0.14)}
+
+.blush-card{background:var(--blush-soft);border-color:rgba(184,71,90,0.18)}
+.blush-card .pc-res-item::before{color:var(--rose)}
+
+/* === NAV === */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 60px;display:flex;justify-content:space-between;align-items:center;background:rgba(237,229,214,0.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:transform var(--t)}
+.nav-logo{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--forest);letter-spacing:-1px}
+.nav-logo span{color:var(--rose)}
+.nav-links{display:flex;gap:34px;list-style:none}
+.nav-links a{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--text2);transition:color var(--t);position:relative;letter-spacing:1.4px;text-transform:uppercase}
+.nav-links a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:1px;background:var(--forest);transition:width .3s}
+.nav-links a:hover{color:var(--forest)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{padding:10px 22px;background:var(--forest);color:var(--cream) !important;font-weight:500;border-radius:100px;font-size:11px;letter-spacing:1.5px;transition:var(--t);font-family:var(--mono)}
+.nav-cta:hover{background:var(--forest-mid);transform:translateY(-1px)}
+.nav-cta::after{display:none !important}
+
+/* === HERO === */
+#hero{min-height:100vh;display:flex;align-items:center;padding:130px 60px 90px;position:relative;overflow:hidden;background:var(--cream)}
+.glow1{position:absolute;width:820px;height:820px;background:radial-gradient(circle,rgba(168,176,220,0.32) 0%,transparent 65%);top:45%;right:-160px;transform:translateY(-50%);pointer-events:none;filter:blur(6px)}
+.glow2{position:absolute;width:580px;height:580px;background:radial-gradient(circle,rgba(232,200,208,0.46) 0%,transparent 70%);top:6%;left:-100px;pointer-events:none;filter:blur(4px)}
+.hero-inner{max-width:920px;position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:9px;padding:8px 18px;background:rgba(255,253,248,0.6);border:1px solid var(--border-strong);border-radius:100px;font-family:var(--mono);font-size:11px;font-weight:500;color:var(--forest);margin-bottom:32px;letter-spacing:.9px;backdrop-filter:blur(6px)}
+.hero-tag::before{content:'●';font-size:7px;color:var(--rose);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-name{font-family:var(--serif);font-size:clamp(64px,9.5vw,128px);font-weight:700;line-height:.92;margin-bottom:6px;letter-spacing:-3px;color:var(--forest)}
+.hero-name-en{font-family:var(--mono);font-size:clamp(13px,1.6vw,17px);font-weight:400;color:var(--text3);display:block;margin-top:22px;letter-spacing:7px;text-transform:uppercase}
+.hero-title{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.6vw,28px);color:var(--rose);font-weight:500;margin:28px 0 18px;letter-spacing:.2px}
+.hero-desc{font-size:16px;color:var(--text2);max-width:560px;line-height:1.95;margin-bottom:36px}
+.hero-flags{display:flex;gap:10px;margin-bottom:42px;flex-wrap:wrap}
+.flag-badge{display:flex;align-items:center;gap:6px;padding:7px 15px;background:rgba(255,253,248,0.55);border:1px solid var(--border);border-radius:100px;font-size:12px;color:var(--text2);font-weight:500;backdrop-filter:blur(6px)}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn-p{padding:15px 32px;background:var(--forest);color:var(--cream);font-weight:500;font-size:11.5px;letter-spacing:2px;text-transform:uppercase;border-radius:100px;transition:var(--t);display:inline-block;font-family:var(--mono)}
+.btn-p:hover{background:var(--forest-mid);transform:translateY(-2px);box-shadow:0 14px 32px rgba(31,42,38,0.18)}
+.btn-o{padding:15px 32px;background:transparent;color:var(--forest);font-weight:500;font-size:11.5px;letter-spacing:2px;text-transform:uppercase;border-radius:100px;border:1px solid var(--border-strong);transition:var(--t);display:inline-block;font-family:var(--mono)}
+.btn-o:hover{border-color:var(--forest);background:rgba(31,42,38,0.04)}
+
+/* === STATS === */
+#stats{padding:72px 60px;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.stat-item{text-align:center}
+.stat-num{font-family:var(--serif);font-size:66px;font-weight:700;color:var(--forest);display:block;font-variant-numeric:tabular-nums;letter-spacing:-3px;line-height:1}
+.stat-label{font-family:var(--mono);font-size:11px;color:var(--text2);margin-top:10px;letter-spacing:1.5px;text-transform:uppercase}
+
+/* === SECTION BASE === */
+section{padding:112px 60px}
+.sec-hdr{margin-bottom:64px}
+.sec-label{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:2.8px;text-transform:uppercase;color:var(--rose);margin-bottom:16px}
+.sec-title{font-family:var(--serif);font-size:clamp(38px,5.2vw,68px);font-weight:700;color:var(--forest);line-height:1.08;letter-spacing:-2px}
+
+/* === TIMELINE === */
+#career{background:var(--cream-soft)}
+.timeline{position:relative;display:flex;flex-direction:column;gap:30px}
+.timeline::before{content:'';position:absolute;left:27px;top:44px;bottom:44px;width:1px;background:linear-gradient(to bottom,var(--forest),transparent)}
+.tl-item{display:grid;grid-template-columns:56px 1fr;gap:24px;align-items:start;opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.tl-item.visible{opacity:1;transform:translateY(0)}
+.tl-dot{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;position:relative;z-index:1}
+.d-cp{background:var(--forest);border:2px solid var(--forest);color:var(--cream)}
+.d-sm{background:var(--blush-soft);border:2px solid var(--blush)}
+.d-bs{background:var(--lilac);border:2px solid var(--lilac-deep)}
+.d-ad{background:var(--cream-warm);border:2px solid var(--gold)}
+.tl-card{padding:32px 34px;transition:var(--t)}
+.tl-card:hover{transform:translateX(4px);box-shadow:0 10px 32px rgba(31,42,38,0.08)}
+.tc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.tc-co{font-family:var(--serif);font-size:25px;font-weight:700;color:var(--forest);letter-spacing:-.8px;line-height:1.2}
+.tc-badge{padding:5px 14px;border-radius:100px;font-family:var(--mono);font-size:10px;font-weight:500;white-space:nowrap;flex-shrink:0;letter-spacing:1.2px;text-transform:uppercase}
+.b-now{background:var(--rose);color:var(--cream);border:1px solid var(--rose)}
+.b-past{background:rgba(31,42,38,0.05);color:var(--text3);border:1px solid var(--border)}
+.tc-role{font-family:var(--mono);font-size:11.5px;color:var(--rose);font-weight:500;margin-bottom:8px;letter-spacing:.8px;text-transform:uppercase}
+.tc-period{font-family:var(--mono);font-size:10.5px;color:var(--text3);margin-bottom:18px;letter-spacing:.8px}
+.tc-desc{font-size:14.5px;color:var(--text2);line-height:1.9;margin-bottom:20px}
+.tc-chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:6px 13px;background:rgba(31,42,38,0.05);border:1px solid var(--border);border-radius:100px;font-size:11.5px;font-weight:500;color:var(--forest);letter-spacing:.2px}
+
+/* === PROJECTS === */
+#projects{background:var(--cream)}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.proj-card{padding:36px;position:relative;overflow:hidden;transition:var(--t);opacity:0;transform:translateY(24px);border-radius:var(--r);border:1px solid var(--border);background:var(--card)}
+.proj-card.visible{opacity:1;transform:translateY(0)}
+.proj-card:hover{transform:translateY(-4px);box-shadow:0 18px 48px rgba(31,42,38,0.12)}
+.pc-co{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:2.2px;text-transform:uppercase;color:var(--text3);margin-bottom:16px}
+.pc-title{font-family:var(--serif);font-size:25px;font-weight:700;color:var(--forest);margin-bottom:16px;line-height:1.22;letter-spacing:-.8px}
+.pc-desc{font-size:14px;color:var(--text2);line-height:1.85;margin-bottom:22px}
+.pc-res{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+.pc-res-item{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:var(--text2);line-height:1.55}
+.pc-res-item::before{content:'—';font-weight:600;color:var(--rose);flex-shrink:0;font-size:14px}
+.pc-tags{display:flex;gap:7px;flex-wrap:wrap}
+.tag{padding:5px 11px;background:rgba(31,42,38,0.05);border:1px solid var(--border);border-radius:4px;font-family:var(--mono);font-size:10.5px;color:var(--text2);letter-spacing:.3px}
+
+/* === ATELIER === */
+#atelier{background:var(--forest);position:relative;overflow:hidden;color:var(--text-inv1)}
+#atelier::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:900px;height:900px;background:radial-gradient(circle,rgba(232,200,208,0.08) 0%,transparent 70%);pointer-events:none}
+#atelier .sec-label{color:var(--blush)}
+#atelier .sec-title{color:var(--cream-soft)}
+.at-meta{display:flex;align-items:center;gap:22px;margin-top:18px;flex-wrap:wrap}
+.at-meta-item{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;color:var(--text-inv2);letter-spacing:.4px}
+.at-meta-item strong{color:var(--blush);font-weight:600}
+.at-hero{margin-top:38px;border-radius:16px;overflow:hidden;position:relative;aspect-ratio:21/9;border:1px solid var(--border-inv);opacity:0;transform:translateY(20px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+.at-hero.visible{opacity:1;transform:translateY(0)}
+.at-hero img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s ease}
+.at-hero:hover img{transform:scale(1.03)}
+.at-hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(22,32,25,0.94) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:38px 42px}
+.at-hero-tag{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--blush);margin-bottom:10px}
+.at-hero-title{font-family:var(--serif);font-size:32px;font-weight:700;color:var(--cream);line-height:1.22;margin-bottom:8px;letter-spacing:-.8px}
+.at-hero-sub{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--text-inv2)}
+
+.at-gallery{margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.at-thumb{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;border:1px solid var(--border-inv);opacity:0;transform:translateY(20px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+.at-thumb.visible{opacity:1;transform:translateY(0)}
+.at-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.at-thumb:hover img{transform:scale(1.06)}
+.at-thumb-label{position:absolute;bottom:10px;left:10px;background:rgba(31,42,38,0.72);backdrop-filter:blur(6px);color:var(--cream);font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:1.6px;padding:5px 10px;border-radius:100px;text-transform:uppercase}
+
+.at-credit{margin-top:22px;text-align:right;font-family:var(--mono);font-size:10.5px;color:var(--text-inv3);letter-spacing:.5px}
+.at-credit a{color:var(--blush);text-decoration:none}
+.at-credit a:hover{text-decoration:underline}
+
+@media(max-width:980px){.at-gallery{grid-template-columns:repeat(2,1fr)}.at-hero-title{font-size:24px}.at-hero-overlay{padding:26px}}
+
+/* === SKILLS === */
+#skills{background:var(--bg2)}
+.skills-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+.sk-group{padding:32px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);backdrop-filter:blur(10px)}
+.sk-title{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--rose);margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.sk-item{margin-bottom:16px}
+.sk-name{display:flex;justify-content:space-between;font-size:14px;color:var(--text1);margin-bottom:7px;font-weight:500}
+.sk-lv{font-family:var(--mono);font-size:11px;color:var(--text3);letter-spacing:.4px}
+.sk-bar{height:3px;background:rgba(31,42,38,0.08);border-radius:2px;overflow:hidden}
+.sk-fill{height:100%;background:linear-gradient(90deg,var(--forest),var(--rose));border-radius:2px;width:0%;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.lang-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.l-flag{font-size:20px}
+.l-name{font-size:14px;font-weight:500;color:var(--text1);min-width:60px}
+.l-dots{display:flex;gap:5px;margin-left:auto}
+.l-dot{width:7px;height:7px;border-radius:50%;background:rgba(31,42,38,0.13)}
+.l-dot.on{background:var(--forest)}
+.l-lv{font-family:var(--mono);font-size:10.5px;color:var(--text3);min-width:100px;text-align:right;letter-spacing:.3px}
+
+/* === PERSONAL === */
+#personal{background:var(--cream)}
+.pers-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+.pers-card{padding:36px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);backdrop-filter:blur(10px)}
+.pers-label{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--rose);margin-bottom:18px}
+.pers-ttl{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--forest);margin-bottom:16px;line-height:1.22;letter-spacing:-.8px}
+.pers-body{font-size:14px;color:var(--text2);line-height:1.95}
+
+/* === CONTACT === */
+#contact{background:var(--bg3);text-align:center}
+.ct-hl{font-family:var(--serif);font-size:clamp(42px,5.8vw,76px);font-weight:700;color:var(--forest);margin-bottom:20px;line-height:1.08;letter-spacing:-2px}
+.ct-sub{font-size:16px;color:var(--text2);margin-bottom:50px;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.75}
+.ct-cards{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:56px}
+.ct-card{padding:22px 30px;display:flex;align-items:center;gap:14px;transition:var(--t);cursor:pointer;background:var(--card);border:1px solid var(--border);border-radius:var(--r);backdrop-filter:blur(10px)}
+.ct-card:hover{border-color:var(--forest);transform:translateY(-2px);box-shadow:0 10px 28px rgba(31,42,38,0.10)}
+.ct-icon{font-size:24px}
+.ct-lbl{font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:4px;letter-spacing:1.4px;text-transform:uppercase}
+.ct-val{font-size:15px;font-weight:600;color:var(--forest)}
+.ct-foot{font-family:var(--mono);font-size:11px;color:var(--text3);padding-top:26px;border-top:1px solid var(--border);letter-spacing:.5px}
+
+/* === MISC === */
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:rgba(31,42,38,.25);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:rgba(31,42,38,.5)}
+
+::selection{background:var(--lilac);color:var(--forest)}
+
+@media(max-width:1024px){
+  nav{padding:16px 32px}
+  section{padding:80px 32px}
+  #hero{padding:110px 32px 70px}
+  #stats{padding:56px 32px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .proj-grid,.skills-3,.pers-3{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  nav{padding:14px 20px}
+  .nav-links{display:none}
+  section{padding:64px 20px}
+  #hero{padding:90px 20px 56px}
+  #stats{padding:44px 20px}
+  .stats-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .stat-num{font-size:44px}
+  .timeline::before{display:none}
+  .tl-item{grid-template-columns:1fr}
+  .tl-dot{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">JK<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#career">경력</a></li>
+    <li><a href="#projects">프로젝트</a></li>
+    <li><a href="#skills">스킬</a></li>
+    <li><a href="#personal">About</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="glow1"></div>
+  <div class="glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">🌍 글로벌 이커머스 전략 마케팅 10년차 · 현재 쿠팡 재직 중</div>
+    <h1 class="hero-name">
+      <span class="chrome">김지유</span>
+      <span class="hero-name-en">JIYOO KIM</span>
+    </h1>
+    <p class="hero-title">Market Intelligence Specialist &nbsp;·&nbsp; Global Growth Marketer</p>
+    <p class="hero-desc">
+      데이터 기반 전략으로 시장을 읽고, 브랜드와 고객 사이의 간극을 좁혀온 마케터.<br>
+      삼성전자 북유럽, 쿠팡, Babyshop에서 GTM 전략부터 데이터 파이프라인까지 E2E 리드.
+    </p>
+    <div class="hero-flags">
+      <div class="flag-badge">🇸🇪 스웨덴 9년</div>
+      <div class="flag-badge">🇩🇪 독일 6년</div>
+      <div class="flag-badge">🇰🇷 한국 귀국</div>
+      <div class="flag-badge">🇯🇵 일본 마켓</div>
+      <div class="flag-badge">🇳🇴🇩🇰🇫🇮 북유럽 4개국</div>
+    </div>
+    <div class="hero-cta">
+      <a href="#career" class="btn-p">경력 보기</a>
+      <a href="#projects" class="btn-o">주요 프로젝트 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item fade-up">
+      <span class="stat-num" data-target="10">0</span>
+      <div class="stat-label">년 글로벌 경력</div>
+    </div>
+    <div class="stat-item fade-up">
+      <span class="stat-num" data-target="4" data-suffix="+">0</span>
+      <div class="stat-label">국가 시장 경험</div>
+    </div>
+    <div class="stat-item fade-up">
+      <span class="stat-num" data-target="249" data-suffix="%">0</span>
+      <div class="stat-label">최고 캠페인 매출 성장</div>
+    </div>
+    <div class="stat-item fade-up">
+      <span class="stat-num" data-target="413" data-suffix="%">0</span>
+      <div class="stat-label">웨어러블 Q1 카테고리 달성</div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER -->
+<section id="career">
+  <div class="sec-hdr fade-up">
+    <div class="sec-label">Experience</div>
+    <h2 class="sec-title">경력 사항</h2>
+  </div>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot d-cp">🛒</div>
+      <div class="glass tl-card dark-card">
+        <div class="tc-top">
+          <div class="tc-co">쿠팡 (Coupang)</div>
+          <div class="tc-badge b-now">● 재직 중</div>
+        </div>
+        <div class="tc-role">OHLM Excellence CX & Marketing팀 · Market Intelligence Specialist</div>
+        <div class="tc-period">2025.10 ~ 현재 · 서울, 한국</div>
+        <div class="tc-desc">홈·주방·레저·도서 등 OHLM 산하 다양한 카테고리 프로모션 운영 지원 및 마켓 인텔리전스. 매출·사이트 지표 기반 프로모션 고효율 상품 선별 스코어링 체계 설계, 담당 카테고리부터 적용 후 점진적 확장 (월별 자동화 운영, 2026년 Q1-Q2). 세그먼트 페르소나 기반 마이크로 마케팅 전략 제안 및 시니어 리더십 대상 인사이트 보고, 신규 프로그램 협업 참여.</div>
+        <div class="tc-chips">
+          <div class="chip">프로모션 스코어링 체계 설계</div>
+          <div class="chip">데이터 기반 효율 최적화</div>
+          <div class="chip">마켓 인텔리전스</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot d-sm">📱</div>
+      <div class="glass tl-card">
+        <div class="tc-top">
+          <div class="tc-co">삼성전자 북유럽 법인 (Samsung Nordics)</div>
+          <div class="tc-badge b-past">3년 2개월</div>
+        </div>
+        <div class="tc-role">MX D2C팀 · 웨어러블 & PC 커머셜 마케팅 매니저</div>
+        <div class="tc-period">2022.05 ~ 2025.07 · 스톡홀름, 스웨덴</div>
+        <div class="tc-desc">북유럽 4개국(스웨덴·노르웨이·덴마크·핀란드) D2C GTM 전략 및 분기별 캠페인 총괄. 연 3회 이상 신제품 런칭, CRM 자동화(Post-purchase·Abandoned Cart), 퍼포먼스 마케팅 P&L 관리. 신규 브랜드 플랫폼 '삼성 아뜰리에' 기획부터 런칭까지 단독 PM. 마리메꼬 콜라보, 스톡홀름 마라톤 캠페인, 라이브 커머스 등 혁신 TF 단골 멤버.</div>
+        <div class="tc-chips">
+          <div class="chip">Galaxy Book3 +249%</div>
+          <div class="chip">웨어러블 Q1 +413%</div>
+          <div class="chip">CRM CVR 4% (평균 x5)</div>
+          <div class="chip">BF 매출 YoY +70%</div>
+          <div class="chip">2023 Yearly Recognition 수상</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot d-bs">🌿</div>
+      <div class="glass tl-card">
+        <div class="tc-top">
+          <div class="tc-co">베이비샵 AB (Babyshop)</div>
+          <div class="tc-badge b-past">3년 6개월</div>
+        </div>
+        <div class="tc-role">그로스팀 · 한국 & 일본 마켓 매니저</div>
+        <div class="tc-period">2018.11 ~ 2022.05 · 스톡홀름, 스웨덴</div>
+        <div class="tc-desc">스웨덴 유아동 이커머스 브랜드의 한국·일본 시장 첫 담당자. E2E 로컬라이제이션 PM(사이트·UX·결제·CS·CRM·광고). 카카오톡 브랜드 채널 신규 론칭, 네이버·Meta·Google 광고 기획·집행. 재직 8개월 내 한국 시장을 전체 매출 Top 3 핵심 마켓으로 성장시킴.</div>
+        <div class="tc-chips">
+          <div class="chip">한국 매출 Top 3 (8개월)</div>
+          <div class="chip">PB 브랜드 +200%</div>
+          <div class="chip">CRM 매출 +95%</div>
+          <div class="chip">재구매 고객 2배</div>
+          <div class="chip">카카오톡 유입 15%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot d-ad">🌐</div>
+      <div class="glass tl-card">
+        <div class="tc-top">
+          <div class="tc-co">Adviral AB (現 DiPi)</div>
+          <div class="tc-badge b-past">2년 3개월</div>
+        </div>
+        <div class="tc-role">마케팅팀 · 글로벌 어카운트 매니저</div>
+        <div class="tc-period">2016.08 ~ 2018.11 · 스웨덴</div>
+        <div class="tc-desc">북유럽 브랜드(Ideal of Sweden, Nordic Nest 등) 한국 시장 타겟 어필리에잇·인플루언서 캠페인 기획·실행. CPS/CPC 기반 성과 분석 및 A/B 테스트. 국내 인플루언서 마케팅 플랫폼 스마트포스팅과 전략적 MOU 주도 체결. K-Beauty 브랜드 북유럽 진출 신사업 TF 참여.</div>
+        <div class="tc-chips">
+          <div class="chip">매출 300% 성장</div>
+          <div class="chip">담당 어카운트 1→5개</div>
+          <div class="chip">재구매율 x2.35</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-hdr fade-up">
+    <div class="sec-label">Portfolio</div>
+    <h2 class="sec-title">주요 프로젝트</h2>
+  </div>
+  <div class="proj-grid">
+
+    <div class="glass proj-card dark-card">
+      <div class="pc-co">COUPANG · 2025~현재</div>
+      <div class="pc-title">데이터 기반 프로모션 효율 체계</div>
+      <div class="pc-desc">매출·사이트 지표 기반 프로모션 고효율 상품 선별 스코어링 체계 직접 설계 — 프로모션 상품 선정의 데이터 기반 구조화 기여. 담당 카테고리부터 적용 후 점진적 확장, 다수 카테고리 월별 자동화 운영 (2026년 Q1-Q2).</div>
+      <div class="pc-res">
+        <div class="pc-res-item">매출·사이트 지표 기반 고효율 상품 선별 체계 설계</div>
+        <div class="pc-res-item">담당 카테고리부터 적용 후 다수 카테고리 점진적 확장</div>
+        <div class="pc-res-item">데이터 자동화 도구 활용, 월별 스코어링 리스트 자동화 운영</div>
+        <div class="pc-res-item">유관팀 데이터 셀프서브 환경 추진</div>
+      </div>
+      <div class="pc-tags"><span class="tag">SQL</span><span class="tag">데이터 자동화 도구</span><span class="tag">Excel (Advanced)</span><span class="tag">데이터 전략</span></div>
+    </div>
+
+    <div class="glass proj-card lilac-card">
+      <div class="pc-co">SAMSUNG NORDICS · 2023</div>
+      <div class="pc-title">삼성 아뜰리에 — 신규 브랜드 플랫폼 단독 PM</div>
+      <div class="pc-desc">Gen Z 고객 대상 악세서리 판매 부진 해결을 위해 온라인 샵인샵 '삼성 아뜰리에' 직접 기획. HQ 설득부터 컨셉·UX·에이전시 운영·CRM·런칭까지 E2E 단독 PM. 글로벌 Best Practice 선정.</div>
+      <div class="pc-res">
+        <div class="pc-res-item">CVR 2.24% 달성 (기존 1% 미만 대비 2배 이상)</div>
+        <div class="pc-res-item">Quality Traffic 90% 달성</div>
+        <div class="pc-res-item">글로벌 Best Practice 선정</div>
+        <div class="pc-res-item">2023 삼성전자 북유럽 Integrity Award 수상</div>
+      </div>
+      <div class="pc-tags"><span class="tag">신사업 기획</span><span class="tag">GTM</span><span class="tag">CRM</span><span class="tag">콘텐츠 전략</span><span class="tag">UX 기획</span></div>
+    </div>
+
+    <div class="glass proj-card">
+      <div class="pc-co">SAMSUNG NORDICS · 2022~2025</div>
+      <div class="pc-title">웨어러블 / PC D2C GTM 전략</div>
+      <div class="pc-desc">북유럽 4개국 Matrix 조직 내 웨어러블·PC 카테고리 D2C 마케팅 전담. 연 3회 신제품 런칭, IMC 다채널 캠페인, P&L 기반 채널 믹스 최적화. 스톡홀름 마라톤, 마리메꼬 콜라보 등 혁신 TF 주도.</div>
+      <div class="pc-res">
+        <div class="pc-res-item">Galaxy Book3 전작 대비 매출 +249%</div>
+        <div class="pc-res-item">웨어러블 25' Q1 카테고리 목표 +413%</div>
+        <div class="pc-res-item">블랙프라이데이 YoY 매출 +70%, 유입 +400%</div>
+        <div class="pc-res-item">Eco 카테고리 번들 구매율 50% 이상, 채널 1위</div>
+      </div>
+      <div class="pc-tags"><span class="tag">D2C 마케팅</span><span class="tag">퍼포먼스 마케팅</span><span class="tag">CRM</span><span class="tag">P&L 관리</span><span class="tag">Affiliate</span></div>
+    </div>
+
+    <div class="glass proj-card blush-card">
+      <div class="pc-co">BABYSHOP · 2018~2022</div>
+      <div class="pc-title">한국·일본 시장 로컬라이제이션 PM</div>
+      <div class="pc-desc">스웨덴 유아동 이커머스 첫 한국 마켓 담당자. 단순 번역을 넘어 결제·배송·CS·CRM·콘텐츠·광고 전 영역을 한국 고객 여정에 맞게 재설계. 카카오톡 채널·리퍼럴 SaaS 신규 구축.</div>
+      <div class="pc-res">
+        <div class="pc-res-item">재직 8개월 내 한국 전체 매출 Top 3 마켓</div>
+        <div class="pc-res-item">PB 브랜드 국내 매출 200% 성장</div>
+        <div class="pc-res-item">카카오톡 채널 → 신규 유입 15% 핵심 채널</div>
+        <div class="pc-res-item">CRM 매출 +95%, 재구매 고객 2배</div>
+      </div>
+      <div class="pc-tags"><span class="tag">시장 로컬라이제이션</span><span class="tag">GTM</span><span class="tag">퍼포먼스 마케팅</span><span class="tag">CRM</span><span class="tag">SNS</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ATELIER VISUAL SHOWCASE -->
+<section id="atelier">
+  <div class="sec-hdr fade-up">
+    <div class="sec-label">Visual Case Study</div>
+    <h2 class="sec-title">Samsung Atelier <br>— Accessories for your everyday mood</h2>
+    <div class="at-meta">
+      <div class="at-meta-item">📍 <strong>북유럽 4개국</strong> 런칭</div>
+      <div class="at-meta-item">🎯 Gen Z 타겟</div>
+      <div class="at-meta-item">🎨 협업 에이전시 <strong>Cheil Nordic</strong></div>
+      <div class="at-meta-item">🏆 글로벌 <strong>Best Practice</strong> 선정</div>
+    </div>
+  </div>
+
+  <div class="at-hero fade-up">
+    <img src="images/atelier/editorial-3.jpg" alt="Samsung Atelier Editorial Hero">
+    <div class="at-hero-overlay">
+      <div class="at-hero-tag">Editorial · Hero Visual</div>
+      <div class="at-hero-title">Express your unique personality through your tech</div>
+      <div class="at-hero-sub">"팔리지 않는 제품"에서 "취향을 연결하고 경험하는 브랜드 공간"으로</div>
+    </div>
+  </div>
+
+  <div class="at-gallery">
+    <div class="at-thumb fade-up"><img src="images/atelier/urban-1.jpg" alt="Urban Core 1"><div class="at-thumb-label">Urban</div></div>
+    <div class="at-thumb fade-up"><img src="images/atelier/urban-2.jpg" alt="Urban Core 2"><div class="at-thumb-label">Urban</div></div>
+    <div class="at-thumb fade-up"><img src="images/atelier/urban-4.jpg" alt="Urban Core 4"><div class="at-thumb-label">Urban</div></div>
+    <div class="at-thumb fade-up"><img src="images/atelier/cottage-2.jpg" alt="Cottage Core 2"><div class="at-thumb-label">Cottage</div></div>
+    <div class="at-thumb fade-up"><img src="images/atelier/cottage-3.jpg" alt="Cottage Core 3"><div class="at-thumb-label">Cottage</div></div>
+    <div class="at-thumb fade-up"><img src="images/atelier/paddel-1.jpg" alt="Paddel Core 1"><div class="at-thumb-label">Paddel</div></div>
+    <div class="at-thumb fade-up"><img src="images/atelier/paddel-3.jpg" alt="Paddel Core 3"><div class="at-thumb-label">Paddel</div></div>
+    <div class="at-thumb fade-up"><img src="images/atelier/paddel-4.jpg" alt="Paddel Core 4"><div class="at-thumb-label">Paddel</div></div>
+  </div>
+
+  <div class="at-credit">Campaign visuals © Cheil Nordic × Samsung Electronics Nordics &nbsp;·&nbsp; <a href="https://www.cheilnordic.com/work/samsung-atelier" target="_blank" rel="noopener">View on cheilnordic.com</a></div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-hdr fade-up">
+    <div class="sec-label">Expertise</div>
+    <h2 class="sec-title">스킬 & 역량</h2>
+  </div>
+  <div class="skills-3">
+
+    <div class="glass sk-group fade-up">
+      <div class="sk-title">Data & Tools</div>
+      <div class="sk-item"><div class="sk-name"><span>SQL</span><span class="sk-lv">활용</span></div><div class="sk-bar"><div class="sk-fill" data-width="72"></div></div></div>
+      <div class="sk-item"><div class="sk-name"><span>Google Analytics 4</span><span class="sk-lv">활용</span></div><div class="sk-bar"><div class="sk-fill" data-width="75"></div></div></div>
+      <div class="sk-item"><div class="sk-name"><span>Excel</span><span class="sk-lv">활용</span></div><div class="sk-bar"><div class="sk-fill" data-width="80"></div></div></div>
+      <div class="sk-item"><div class="sk-name"><span>PowerBI / Tableau</span><span class="sk-lv">활용</span></div><div class="sk-bar"><div class="sk-fill" data-width="72"></div></div></div>
+    </div>
+
+    <div class="glass sk-group fade-up">
+      <div class="sk-title">Marketing</div>
+      <div class="sk-item"><div class="sk-name"><span>GTM & 신사업 전략</span></div><div class="sk-bar"><div class="sk-fill" data-width="95"></div></div></div>
+      <div class="sk-item"><div class="sk-name"><span>CRM 마케팅</span></div><div class="sk-bar"><div class="sk-fill" data-width="92"></div></div></div>
+      <div class="sk-item"><div class="sk-name"><span>End to end 그로스</span></div><div class="sk-bar"><div class="sk-fill" data-width="90"></div></div></div>
+      <div class="sk-item"><div class="sk-name"><span>Market Intelligence</span></div><div class="sk-bar"><div class="sk-fill" data-width="90"></div></div></div>
+      <div class="sk-item"><div class="sk-name"><span>브랜드 마케팅 / 신사업</span></div><div class="sk-bar"><div class="sk-fill" data-width="88"></div></div></div>
+      <div class="sk-item"><div class="sk-name"><span>로컬라이제이션 전략</span></div><div class="sk-bar"><div class="sk-fill" data-width="95"></div></div></div>
+    </div>
+
+    <div class="glass sk-group fade-up">
+      <div class="sk-title">Languages</div>
+      <div class="lang-row"><span class="l-flag">🇰🇷</span><span class="l-name">한국어</span><div class="l-dots"><div class="l-dot on"></div><div class="l-dot on"></div><div class="l-dot on"></div><div class="l-dot on"></div><div class="l-dot on"></div></div><span class="l-lv">Native</span></div>
+      <div class="lang-row"><span class="l-flag">🇬🇧</span><span class="l-name">영어</span><div class="l-dots"><div class="l-dot on"></div><div class="l-dot on"></div><div class="l-dot on"></div><div class="l-dot on"></div><div class="l-dot on"></div></div><span class="l-lv">TOEFL 119 · Bilingual</span></div>
+      <div class="lang-row"><span class="l-flag">🇩🇪</span><span class="l-name">독일어</span><div class="l-dots"><div class="l-dot on"></div><div class="l-dot on"></div><div class="l-dot on"></div><div class="l-dot"></div><div class="l-dot"></div></div><span class="l-lv">ZD B1 · 6년 거주</span></div>
+      <div class="lang-row"><span class="l-flag">🇫🇷</span><span class="l-name">불어</span><div class="l-dots"><div class="l-dot on"></div><div class="l-dot on"></div><div class="l-dot on"></div><div class="l-dot"></div><div class="l-dot"></div></div><span class="l-lv">DELF B1</span></div>
+      <div class="lang-row"><span class="l-flag">🇸🇪</span><span class="l-name">스웨덴어</span><div class="l-dots"><div class="l-dot on"></div><div class="l-dot on"></div><div class="l-dot"></div><div class="l-dot"></div><div class="l-dot"></div></div><span class="l-lv">일상 회화 · 9년 거주</span></div>
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
+        <div class="sk-title" style="margin-bottom:10px">Education</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.9">
+          <strong style="color:var(--text1)">이화여자대학교</strong> 국제학부 학사 (경영학 부전공)<br>
+          <span style="font-size:11px;color:var(--text3)">2012~2018 · 수원외고 영어과 조기졸업</span><br><br>
+          <strong style="color:var(--text1)">Goethe Universität</strong> 교환학생<br>
+          <span style="font-size:11px;color:var(--text3)">Frankfurt, Germany · 2014~2015</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PERSONAL -->
+<section id="personal">
+  <div class="sec-hdr fade-up">
+    <div class="sec-label">About</div>
+    <h2 class="sec-title">Personal Facts</h2>
+  </div>
+  <div class="pers-3">
+    <div class="glass pers-card fade-up">
+      <div class="pers-label">인생 모토</div>
+      <div class="pers-ttl">"주저하지 않고<br>두드리자."</div>
+      <div class="pers-body">외고 1학년, 입시·진로 고민에 정면돌파. 조기졸업을 직접 제안·주도해 이례적으로 5명 성공. '기회는 만드는 것'임을 체감한 첫 순간이었습니다.<br><br>대학 시절 TEDxSinchon 오거나이저, 이화–하버드 다큐멘터리 제작 참여. 사람과 아이디어에 대한 호기심으로 기획의 시작점을 넓혀왔습니다.</div>
+    </div>
+    <div class="glass pers-card fade-up">
+      <div class="pers-label">Why Korea?</div>
+      <div class="pers-ttl">"Connecting<br>the Dots"</div>
+      <div class="pers-body">독일 6년, 스웨덴 9년 — 약 15년을 해외에서 생활하고, 공부하고, 커리어를 쌓았습니다.<br><br>그동안 해외 시장에서 쌓아온 실행력과 브랜드 감각을, 한국이라는 더 넓고 복합적인 시장에 연결하고 싶습니다. 다양한 이해관계자, 빠르게 변하는 시장 속에서 전략과 실행의 '점'을 다시 이어가고 싶습니다.</div>
+    </div>
+    <div class="glass pers-card fade-up">
+      <div class="pers-label">글로벌 히스토리</div>
+      <div class="pers-ttl">15년의<br>해외 커리어</div>
+      <div class="pers-body" style="display:flex;flex-direction:column;gap:9px">
+        <div><span style="color:var(--rose);font-weight:600;font-family:var(--mono);font-size:13px;letter-spacing:.5px">🇩🇪 독일 6년</span><br><span style="font-size:12px;color:var(--text3)">유년기 (2000~2005) + 교환학생 (2014~2015)</span></div>
+        <div><span style="color:var(--rose);font-weight:600;font-family:var(--mono);font-size:13px;letter-spacing:.5px">🇸🇪 스웨덴 9년</span><br><span style="font-size:12px;color:var(--text3)">Adviral → Babyshop → Samsung (2016~2025)</span></div>
+        <div><span style="color:var(--rose);font-weight:600;font-family:var(--mono);font-size:13px;letter-spacing:.5px">🇯🇵 일본 마켓</span><br><span style="font-size:12px;color:var(--text3)">Babyshop 일본 마켓 단독 담당</span></div>
+        <div><span style="color:var(--rose);font-weight:600;font-family:var(--mono);font-size:13px;letter-spacing:.5px">🇳🇴🇩🇰🇫🇮 북유럽</span><br><span style="font-size:12px;color:var(--text3)">Samsung 4개국 D2C 마케팅 총괄</span></div>
+        <div><span style="color:var(--rose);font-weight:600;font-family:var(--mono);font-size:13px;letter-spacing:.5px">🇰🇷 귀국</span><br><span style="font-size:12px;color:var(--text3)">쿠팡 OHLM팀으로 한국 커리어 시작</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="ct-hl fade-up">함께 성장할<br>기회를 만들어요</div>
+  <p class="ct-sub fade-up">새로운 기회, 협업 제안, 또는 간단한 인사도 언제든 환영합니다.</p>
+  <div class="ct-cards fade-up">
+    <div class="glass ct-card">
+      <div class="ct-icon">✉️</div>
+      <div><div class="ct-lbl">Email</div><div class="ct-val">ooyziz.kim@gmail.com</div></div>
+    </div>
+  </div>
+  <div class="ct-foot">© 2025 Jiyoo Kim · Global Marketing Strategist · Seoul, Korea</div>
+</section>
+
+<script>
+// Scroll observer
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      obs.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.08, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade-up,.tl-item,.proj-card').forEach(el => obs.observe(el));
+
+// Skill bars
+const skObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.sk-fill').forEach(b => {
+        setTimeout(() => { b.style.width = b.dataset.width + '%'; }, 200);
+      });
+      skObs.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.2});
+document.querySelectorAll('.sk-group').forEach(el => skObs.observe(el));
+
+// Counter
+const cntObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      const target = parseInt(el.dataset.target);
+      const sfx = el.dataset.suffix || '';
+      let cur = 0;
+      const inc = target / 60;
+      const t = setInterval(() => {
+        cur += inc;
+        if (cur >= target) { cur = target; clearInterval(t); }
+        el.textContent = Math.floor(cur) + sfx;
+      }, 25);
+      cntObs.unobserve(el);
+    }
+  });
+}, {threshold: 0.5});
+document.querySelectorAll('[data-target]').forEach(el => cntObs.observe(el));
+
+// Nav hide on scroll
+let lastY = 0;
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  const y = window.pageYOffset;
+  nav.style.transform = (y > lastY && y > 150) ? 'translateY(-100%)' : 'translateY(0)';
+  lastY = y;
+}, {passive: true});
+</script>
+</body>
+</html>
